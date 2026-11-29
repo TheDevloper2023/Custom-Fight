@@ -1,0 +1,41 @@
+# WorkBuddy workspace: agent memory, scratch files and verification
+# harnesses. Local only - never committed.
+.workbuddy/
+
+# Python caches (Packager tooling)
+__pycache__/
+*.pyc
+
+# love-android build template. Cloned locally by the packager (~640 MB with
+# submodules) and carries its own .git, so it must never be committed here.
+Packager/love-android/
+
+# Packager output directory (default target of run.bat): built .love / .exe /
+# APK artifacts plus the copied android template. Hundreds of MB of build
+# output - never commit it.
+Export/
+
+# SoulEngine documentation dump (generated md/html). Kept out of the game repo;
+# it is maintained separately.
+soulengine-doc3/
+
+# Stray zero-byte file left behind by a mistyped shell redirect (`2>0`).
+# Local only.
+/0
+
+# Native secret store (Packager/Secrets).
+#   secrets.local.json  the plaintext keys -- this is the thing worth hiding
+#   build/              generated .c plus throwaway test harnesses
+#   Resources/Libs/Secrets/  compiled artifacts, rebuilt by build.py
+Packager/Secrets/secrets.local.json
+Packager/Secrets/build/
+Resources/Libs/Secrets/
+
+# Portable LOVE runtime installed by Packager/setup (about 14 MB per platform,
+# plus the download cache). Delete the folder to uninstall.
+Packager/tools/
+
+# Android signing material (keystore + its password). Local only: committing a
+# signing key to a public repo is worse than losing it. Back this folder up
+# somewhere safe - an APK signed with a lost key can never be updated.
+Packager/android/
